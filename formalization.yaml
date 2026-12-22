@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 certified 83-digit two-law entropy lower bound for C_3c (C_3c_v3)"
+  description: "Lean 4.36.0 + Mathlib formalization certifying an 83-digit two-law 101x99 base-256 entropy lower bound for Problem 3c (the 4-slope Katz-Tao sum-difference constant C_3c = SD({0, 1, 2, infty}; -1)) in Terence Tao's optimizationproblems repository. By Green and Ruzsa (2019), C_3c equals the least constant satisfying H(X - Y) <= C_3c * max(H(X), H(Y), H(X + Y), H(X + 2Y)) for discrete random variables (X, Y); for independent base-256 digits drawn from two carry-free laws (< 128 on all five forms), entropies add across digits so a strict lower bound on H_diff / max(H_x, H_y, H_xy, H_x2y) yields a strict lower bound on C_3c. The single compared theorem bundles all witness admissibility properties (support sizes, weight/multiplicity positivity, exact 10^180 normalization, central symmetry, point uniqueness, x - y injectivity, and carry-free bounds) together with the entropy ratio inequality."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.CA"
+  msc2020:
+    - "11B30"
+    - "94A17"
+    - "26D15"
+
+sources:
+  - title: "Exact rational two-law 101x99 base-256 certificate for C_3c_v2"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_3c_v2"
+    type: "other"
+    location: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_3c_v2"
+    relationship: "formalizes"
+    author_endorsement: "authored"
+    note: "Exact two-law 101x99 integer-weight witness formalized in this repository."
+  - title: "4-slope Kakeya-type sum-difference constant (Problem 3c, teorth/optimizationproblems)"
+    authors:
+      - "Terence Tao"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/3c.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3c.md"
+    relationship: "references"
+    note: "Problem entry defining C_3c = SD({0, 1, 2, infty}; -1) and its discrete Shannon entropy formulation H(X - Y) <= C_3c * max(H(X), H(Y), H(X + Y), H(X + 2Y))."
+  - title: "On the arithmetic Kakeya conjecture of Katz and Tao"
+    authors:
+      - "Ben Green"
+      - "Imre Z. Ruzsa"
+    id: "https://doi.org/10.1007/s10958-018-2003-3"
+    type: "article"
+    location: "https://doi.org/10.1007/s10958-018-2003-3"
+    relationship: "references"
+    note: "Periodica Mathematica Hungarica 78(1), 135-151 (2019). Establishes the equivalence between the combinatorial sum-difference constant C_3c and the Shannon entropy ratio H(X - Y) / max(H(X), H(Y), H(X + Y), H(X + 2Y)), so a lower bound on the entropy ratio implies the same lower bound on C_3c."
+
+status:
+  scope: "Proves PalomarBase.C_3c_v3.c3c_v3_certified_bound in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound], zero sorry, and zero native_decide. The sole compared theorem directly concludes all witness admissibility properties (support sizes 101 and 99, weight and multiplicity positivity, exact 10^180 normalization, central symmetry, point uniqueness, strict x - y injectivity, and carry-free bounds < 128 on x, y, x+y, x+2y, x-y) together with the 83-digit real Shannon entropy ratio lower bound."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PalomarBase.C_3c_v3.c3c_v3_certified_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents drafted the Lean 4.36.0 Mercator atanh calculus lemmas, the fixed-point integer interval arithmetic (atanhLoop, lnNegProbBounds, entropyLoInt, entropyHiInt), the Lean module-system split between Challenge.lean and Solution.lean, the bundling of all witness admissibility properties into c3c_v3_certified_bound, and the Palomar repository metadata and workflow files. Nakul Tiruviluamala directed the mathematical witness construction and 83-digit certification target for Tao's Problem 3c, reviewed the witness data, entropy definitions, and headline theorem statement in Challenge.lean against the rational certificate and Tao's Problem 3c formulation, and verified the local Lean 4.36.0 build, axiom audit ([propext, Classical.choice, Quot.sound], zero sorry, zero native_decide), and Palomar mechanical preflight."
