@@ -12,7 +12,7 @@ Terence Tao's `optimizationproblems` repository
 In Tao's formulation, `C_3c = SD({0, 1, 2, ∞}; -1)` is the least exponent such that
 `|A -_G B| ≤ max(|A|, |B|, |A +_G B|, |A +_G 2B|)^{C_3c}` for all finite subsets
 `A, B ⊂ ℝ` and `G ⊆ A × B`. By Green and Ruzsa (2019, Periodica Mathematica Hungarica
-78, 135-151, DOI 10.1007/s10958-018-2003-3), `C_3c` equals the smallest constant such
+78(2), 135-151, DOI 10.1007/s10998-018-0270-z), `C_3c` equals the smallest constant such
 that `H(X - Y) ≤ C_3c * max(H(X), H(Y), H(X + Y), H(X + 2Y))` for all finitely supported
 discrete random variables `(X, Y)`. For a mixture of independent base-256 digits drawn
 from two finitely supported integer laws `law0` and `law1` with rational multiplicities
